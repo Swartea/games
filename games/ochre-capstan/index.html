@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b27">
+  <meta name="description" content="Build and test contraptions across five physics workshops.">
+  <title>Ochre Capstan</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./yard.css">
+  <script defer src="./vendor/matter.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/back.css">
+  <a class="play-site-back" href="../../index.html">← 返回试玩厅</a>
+
+  <main id="stage" class="stage">
+    <canvas id="worksite" aria-label="Physics worksite. Choose a tool, then click or drag in the scene."></canvas>
+
+    <section id="title-screen" class="title-screen" aria-labelledby="game-title">
+      <div class="title-intro">
+        <p class="eyebrow"><span class="rivet-logo" aria-hidden="true"></span> THE PHYSICS WORKSHOP</p>
+        <h1 id="game-title">Ochre <em>Capstan</em></h1>
+        <p class="subtitle">Wind the drum, then stand clear.</p>
+        <p class="title-description">Rig a machine, run the test, then rebuild it better.</p>
+      </div>
+
+      <div class="title-controls">
+        <div class="play-entry">
+          <button class="button primary launch-entry" id="play-selected"><span class="play-icon" aria-hidden="true"></span> Play <span id="play-mode">Shop Floor</span></button>
+          <button class="quiet-button" id="title-sound">Sound on <kbd>M</kbd></button>
+        </div>
+        <div class="control-grid" aria-label="Controls">
+          <span><kbd>Mouse</kbd> Place / drag</span>
+          <span><kbd>Click twice</kbd> Link</span>
+          <span><kbd>1–0</kbd> Tools</span>
+          <span><kbd>Space</kbd> Run / pause</span>
+          <span><kbd>Wheel / R</kbd> Rotate</span>
+          <span><kbd>Right click</kbd> Erase</span>
+          <span><kbd>Shift+R</kbd> Reset</span>
+          <span><kbd>Esc</kbd> Pause / board</span>
+        </div>
+      </div>
+
+      <aside class="yard-board" aria-labelledby="board-title">
+        <header class="board-heading">
+          <p class="eyebrow">WORK ORDERS</p>
+          <h2 id="board-title">Choose a workshop</h2>
+        </header>
+        <div id="mode-list" class="mode-list"></div>
+        <p class="board-footer"><span class="stamp-icon" aria-hidden="true"></span> Earn medals to open workshops and tools.</p>
+      </aside>
+    </section>
+
+    <section id="play-screen" class="play-screen" aria-label="Workshop controls" hidden>
+      <header class="play-head panel">
+        <div class="yard-identity">
+          <span class="rivet-logo" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Ochre Capstan</p>
+            <h1 id="mode-name">Shop Floor</h1>
+          </div>
+        </div>
+        <div class="objective">
+          <p class="eyebrow">OBJECTIVE</p>
+          <p id="objective-text"></p>
+        </div>
+        <div class="head-stats">
+          <div class="part-stat">
+            <p class="eyebrow" id="part-caption">PARTS</p>
+            <strong id="parts-number">00</strong><span id="parts-cap"> / 72</span>
+          </div>
+          <div id="gold-stat" class="gold-stat">
+            <p class="eyebrow">GOLD TARGET</p>
+            <strong id="gold-target"></strong>
+          </div>
+        </div>
+        <nav class="head-actions" aria-label="Run actions">
+          <button class="button compact" id="rewind" title="Restore the rig as it was before this test">Rewind</button>
+          <button class="button compact" id="restart" title="Reset this workshop (Shift+R)">Reset</button>
+          <button class="button compact" id="open-board">Workshops</button>
+          <button class="button sound-button" id="sound" title="Toggle sound (M)" aria-label="Mute sound" aria-pressed="false"><span class="speaker" aria-hidden="true"></span></button>
+        </nav>
+      </header>
+
+      <div class="play-inspect">
+        <div class="progress-pack" id="progress-pack">
+          <div id="goal-meter" class="goal-meter" role="progressbar" aria-label="Objective progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <span id="goal-detail"></span>
+        </div>
+        <div class="test-actions">
+          <button id="fire" class="button compact fire-button" hidden>Fire <kbd>F</kbd></button>
+          <div class="test-state" id="test-state"><i aria-hidden="true"></i><span id="phase-text">Paused</span><time id="clock">0.0 s</time></div>
+        </div>
+      </div>
+
+      <div class="bench-note" id="bench-note" role="status"></div>
+
+      <div class="tool-console panel" aria-label="Build toolbar">
+        <div class="run-area">
+          <button class="button run-button" id="run"><span class="run-icon" aria-hidden="true"></span><span id="run-label">Run test</span></button>
+          <div class="run-key"><kbd>SPACE</kbd></div>
+        </div>
+        <div id="tool-belt" class="tool-belt"></div>
+      </div>
+      <footer class="bench-footer">
+        <div class="tool-readout"><b id="tool-name">Crate</b><span id="tool-tip"></span></div>
+        <div class="edit-actions">
+          <button class="quiet-button" id="grab"><kbd>G</kbd> Grab</button>
+          <button class="quiet-button" id="erase"><kbd>X</kbd> Erase</button>
+          <span><kbd>R</kbd> Rotate</span>
+          <span><kbd>Shift</kbd> Snap</span>
+        </div>
+      </footer>
+    </section>
+
+    <section id="result-screen" class="result-screen" aria-labelledby="result-title" hidden>
+      <div class="result-panel">
+        <header class="result-header">
+          <div>
+            <p class="eyebrow">Ochre Capstan <span>Work order complete</span></p>
+            <h1 id="result-title"></h1>
+          </div>
+          <button id="result-board" class="button compact">Workshops</button>
+        </header>
+        <div class="result-content">
+          <div class="award">
+            <canvas id="medal-art" width="600" height="492" aria-hidden="true"></canvas>
+            <p id="medal-name"></p>
+            <p id="medal-record" class="eyebrow"></p>
+          </div>
+          <div class="result-detail">
+            <div class="run-stats">
+              <div><p class="eyebrow">PARTS USED</p><strong id="result-parts"></strong></div>
+              <div><p class="eyebrow">RUN TIME</p><strong id="result-seconds"></strong></div>
+            </div>
+            <div id="medal-limits" class="medal-limits" aria-label="Medal thresholds"></div>
+            <div class="unlock-box" id="unlocks">
+              <p class="eyebrow" id="unlock-label">UNLOCKED</p>
+              <div class="unlocked-content">
+                <div class="unlocked-mode"><canvas id="unlock-preview" width="132" height="80" aria-hidden="true"></canvas><strong id="unlocked-yard"></strong></div>
+                <div class="unlocked-tool"><canvas id="unlock-icon" width="96" height="74" aria-hidden="true"></canvas><strong id="unlocked-tool"></strong></div>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="button" id="result-restart">Restart</button>
+              <button class="button primary" id="continue">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

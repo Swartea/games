@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192823">
+  <title>No Thyme to Roast</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="src/geometry.js" defer></script>
+  <script src="src/stages.js" defer></script>
+  <script src="src/farmer.js" defer></script>
+  <script src="src/hazards.js" defer></script>
+  <script src="src/run.js" defer></script>
+  <script src="src/draw.js" defer></script>
+  <script src="src/characters.js" defer></script>
+  <script src="src/props.js" defer></script>
+  <script src="src/scenery.js" defer></script>
+  <script src="src/cover-art.js" defer></script>
+  <script src="src/render.js" defer></script>
+  <script src="src/audio.js" defer></script>
+  <script src="src/input.js" defer></script>
+  <script src="src/screens.js" defer></script>
+  <script src="src/shots.js" defer></script>
+  <script src="src/main.js" defer></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/back.css">
+  <a class="play-site-back" href="../../index.html">← 返回试玩厅</a>
+
+  <div id="viewport">
+    <canvas id="scene" width="1280" height="720" aria-hidden="true"></canvas>
+
+    <main id="title" class="screen" aria-labelledby="game-title">
+      <p class="occasion"><span class="asterisk" aria-hidden="true">✷</span> Thanksgiving Day</p>
+      <h1 id="game-title">No Thyme<br><em>to Roast</em></h1>
+      <p class="tagline">Dinner’s in five. <em>Run.</em></p>
+      <p class="premise">Shake the farmer. Cross the kitchen. Fly free.</p>
+      <button id="play" class="action"><span>Play</span><kbd>Enter</kbd><span class="arrow" aria-hidden="true">→</span></button>
+      <div class="controls" aria-label="Controls">
+        <span><kbd>WASD / Arrows</kbd> Move</span>
+        <span><kbd>Space</kbd> Hop</span>
+        <span><kbd>Shift</kbd> Sneak</span>
+        <span><kbd>Click / E</kbd> Toss corn</span>
+      </div>
+    </main>
+
+    <section id="hud" aria-label="Run status" hidden>
+      <div class="hud-band">
+        <span class="wordmark">No Thyme <em>to Roast</em></span>
+        <div class="stage-readout"><span id="stage-index">01 / 02</span><strong id="stage-name">Farmyard</strong></div>
+        <div id="alert" class="alert" data-mode="patrol"><i aria-hidden="true"></i><span>Patrolling</span></div>
+        <div class="metric score"><span>Score</span><strong id="score">0000</strong></div>
+        <div class="metric"><span>Lives</span><strong id="lives" class="life-icons" role="img"></strong></div>
+        <div class="metric"><span>Corn</span><strong class="corn-count"><i aria-hidden="true"></i><span id="corn">3</span></strong></div>
+      </div>
+      <div id="stage-note" class="stage-note" hidden><strong></strong><span></span></div>
+      <div id="banner" class="banner" hidden></div>
+      <div class="hud-foot">
+        <span id="stage-tip"></span>
+        <span class="quick-controls"><kbd>Space</kbd> Hop <kbd>Shift</kbd> Sneak <kbd>Click</kbd> Toss <kbd>Esc</kbd> Pause</span>
+      </div>
+      <div class="sr-only" id="announce" aria-live="polite"></div>
+    </section>
+
+    <section id="results" class="screen" aria-labelledby="result-title" hidden>
+      <p id="result-kicker" class="occasion"><span class="asterisk" aria-hidden="true">✷</span><span></span></p>
+      <h2 id="result-title"></h2>
+      <p id="result-copy" class="premise"></p>
+      <div class="tally">
+        <div><span>Final score</span><strong id="final-score"></strong></div>
+        <div><span>Best score</span><strong id="best-score"></strong></div>
+        <div><span>Run time</span><strong id="run-time"></strong></div>
+      </div>
+      <button id="restart" class="action"><span>Run again</span><kbd>R</kbd><span class="arrow" aria-hidden="true">↻</span></button>
+    </section>
+
+    <section id="pause" aria-labelledby="pause-title" hidden>
+      <div class="pause-card">
+        <h2 id="pause-title">Breathe.</h2>
+        <button id="resume" class="action"><span>Resume</span><kbd>Esc</kbd><span class="arrow" aria-hidden="true">→</span></button>
+        <button id="from-pause">Restart run</button>
+      </div>
+    </section>
+
+    <button id="sound" class="sound" aria-label="Mute sound" aria-pressed="false"><span class="speaker" aria-hidden="true"></span><kbd>M</kbd></button>
+  </div>
+  <noscript>This game needs JavaScript to play.</noscript>
+</body>
+</html>

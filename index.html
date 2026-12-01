@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12110e">
+  <meta name="description" content="试玩厅：已经可以公开试玩的三款游戏——火鸡逃跑、物理沙盒与格斗 Galehorn。">
+  <title>试玩厅</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Playable Games</p>
+        <h1>试玩<em>厅</em></h1>
+        <p class="lede">已经截稿、可以公开试玩的三款作品。用桌面浏览器打开，键鼠操作。潮芯洲仍在赛期，截稿后再上。</p>
+      </div>
+      <aside class="howto" aria-labelledby="howto-title">
+        <h2 id="howto-title">如何打开</h2>
+        <p>在本目录启动本地服务器，再用浏览器打开首页。物理沙盒和格斗使用 ES 模块，不能直接用 <kbd>file://</kbd> 打开。</p>
+        <pre><code>python3 -m http.server 4173</code></pre>
+        <p class="notice">然后访问 http://127.0.0.1:4173/　也可用 npx serve。</p>
+      </aside>
+    </header>
+
+    <main class="catalog">
+      <article class="game escape" id="no-thyme-to-roast">
+        <div class="media">
+          <a href="games/no-thyme-to-roast/index.html" aria-label="进入试玩：火鸡逃跑">
+            <img class="cover" src="covers/no-thyme-to-roast/1-title.jpg" width="1280" height="720" alt="《火鸡逃跑》标题画面：一只感恩节火鸡站在夕阳农场前，农夫在远处看着。">
+          </a>
+          <div class="filmstrip" aria-label="更多截图">
+            <a href="covers/no-thyme-to-roast/2-farm.jpg"><img src="covers/no-thyme-to-roast/2-farm.jpg" width="1280" height="720" alt="农场关卡截图"></a>
+            <a href="covers/no-thyme-to-roast/3-kitchen.jpg"><img src="covers/no-thyme-to-roast/3-kitchen.jpg" width="1280" height="720" alt="厨房关卡截图"></a>
+            <a href="covers/no-thyme-to-roast/4-escaped.jpg"><img src="covers/no-thyme-to-roast/4-escaped.jpg" width="1280" height="720" alt="逃出后的结果画面截图"></a>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kind">动作 · 潜行</p>
+          <h2>火鸡逃跑</h2>
+          <p class="english">No Thyme to Roast</p>
+          <p class="blurb">你是感恩节菜单上的那只火鸡。晚餐只剩五分钟：甩开农夫，穿过厨房里的烤箱和切刀，再从开着的窗户逃出去。沿路捡玉米，用来做诱饵和加分。</p>
+          <ul class="controls" aria-label="操作说明">
+            <li><span><kbd>WASD</kbd> / <kbd>方向键</kbd></span><span>移动</span></li>
+            <li><span><kbd>空格</kbd></span><span>跳过篱笆和飞来的刀</span></li>
+            <li><span><kbd>Shift</kbd></span><span>潜行，躲进掩体</span></li>
+            <li><span><kbd>鼠标点击</kbd> / <kbd>E</kbd></span><span>瞄准并扔出玉米诱饵</span></li>
+            <li><span><kbd>M</kbd>　<kbd>Esc</kbd>　<kbd>R</kbd></span><span>静音 · 暂停 · 重开</span></li>
+          </ul>
+          <div class="actions">
+            <a class="play" href="games/no-thyme-to-roast/index.html">进入试玩 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="license" href="games/no-thyme-to-roast/LICENSE">MIT 许可</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game sandbox" id="ochre-capstan">
+        <div class="media">
+          <a href="games/ochre-capstan/index.html" aria-label="进入试玩：物理沙盒">
+            <img class="cover" src="covers/ochre-capstan/1-siege.jpg" width="1280" height="720" alt="《物理沙盒》攻城工坊：投石机打散了木箱堆成的要塞。">
+          </a>
+          <div class="filmstrip" aria-label="更多截图">
+            <a href="covers/ochre-capstan/2-warehouse.jpg"><img src="covers/ochre-capstan/2-warehouse.jpg" width="1280" height="720" alt="夜间仓库工坊截图"></a>
+            <a href="covers/ochre-capstan/3-mill.jpg"><img src="covers/ochre-capstan/3-mill.jpg" width="1280" height="720" alt="水磨工坊截图"></a>
+            <a href="covers/ochre-capstan/4-medals.jpg"><img src="covers/ochre-capstan/4-medals.jpg" width="1280" height="720" alt="奖牌结算画面截图"></a>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kind">物理 · 沙盒</p>
+          <h2>物理沙盒</h2>
+          <p class="english">Ochre Capstan</p>
+          <p class="blurb">先把绞盘上满，再离远一点。在五座工坊里搭机关、跑测试：架桥送车、攻城拆堡、仓库爆破、水路送货，或在车间里随便练手。完成试验可解锁工具和工坊，成绩存在浏览器里。</p>
+          <ul class="controls" aria-label="操作说明">
+            <li><span><kbd>鼠标</kbd></span><span>放置零件；拖动木板设定长度和角度；点两个连接点做铰链、弹簧、绳或电机</span></li>
+            <li><span><kbd>1–0</kbd></span><span>选工具；滚轮或 <kbd>R</kbd> 旋转；<kbd>Shift</kbd> 吸附网格</span></li>
+            <li><span><kbd>G</kbd>　<kbd>X</kbd> / 右键</span><span>抓取 · 擦除零件或接头</span></li>
+            <li><span><kbd>空格</kbd>　<kbd>F</kbd></span><span>开始或暂停测试 · 发射投石机或炸药</span></li>
+            <li><span><kbd>Shift</kbd>+<kbd>R</kbd>　<kbd>Esc</kbd>　<kbd>M</kbd></span><span>重置工坊 · 暂停或返回看板 · 静音</span></li>
+          </ul>
+          <div class="actions">
+            <a class="play" href="games/ochre-capstan/index.html">进入试玩 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="license" href="games/ochre-capstan/LICENSE">MIT 许可</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game fighting" id="galehorn">
+        <div class="media">
+          <a href="games/galehorn/index.html" aria-label="进入试玩：Galehorn">
+            <img class="cover" src="covers/galehorn/1-versus.jpg" width="1280" height="720" alt="《Galehorn》对阵画面：青色的 Wisp 与橙色的 Anvil 分立两侧。">
+          </a>
+          <div class="filmstrip" aria-label="更多截图">
+            <a href="covers/galehorn/2-exchange.jpg"><img src="covers/galehorn/2-exchange.jpg" width="1280" height="720" alt="对打交锋截图"></a>
+            <a href="covers/galehorn/3-clash.jpg"><img src="covers/galehorn/3-clash.jpg" width="1280" height="720" alt="跳跃躲闪截图"></a>
+            <a href="covers/galehorn/4-ko.jpg"><img src="covers/galehorn/4-ko.jpg" width="1280" height="720" alt="击倒胜利截图"></a>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kind">格斗 · 双人</p>
+          <h2>Galehorn</h2>
+          <p class="english">两人一键盘</p>
+          <p class="blurb">同一键盘上的双人格斗。青色的 Wisp（疾风刃）对上橙色的 Anvil（锻角），三局两胜，可用轻击、重击、格挡和必杀，直到击倒或时间耗尽。</p>
+          <ul class="controls" aria-label="操作说明">
+            <li><span>P1 Wisp</span><span><kbd>A</kbd> <kbd>D</kbd> 移动　<kbd>W</kbd> 跳　<kbd>S</kbd> 格挡　<kbd>F</kbd> 轻击　<kbd>G</kbd> 重击</span></li>
+            <li><span>P1 必杀</span><span><kbd>F</kbd> + <kbd>G</kbd></span></li>
+            <li><span>P2 Anvil</span><span><kbd>←</kbd> <kbd>→</kbd> 移动　<kbd>↑</kbd> 跳　<kbd>↓</kbd> 格挡　<kbd>K</kbd> 轻击　<kbd>L</kbd> 重击</span></li>
+            <li><span>P2 必杀</span><span><kbd>K</kbd> + <kbd>L</kbd></span></li>
+            <li><span><kbd>空格</kbd> / <kbd>Enter</kbd></span><span>开始对战，或在比赛结束后再来一局</span></li>
+            <li><span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>暂停或继续</span></li>
+          </ul>
+          <div class="actions">
+            <a class="play" href="games/galehorn/index.html">进入试玩 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="license" href="games/galehorn/LICENSE">MIT 许可</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="soon" aria-label="即将上线">
+        <div class="soon-mark">待上线</div>
+        <div>
+          <h2>潮芯洲 <span class="badge">即将上线</span></h2>
+          <p class="english">Brinewick</p>
+          <p>仍在赛期，截稿是 2026 年 12 月 2 日 06:00（Asia/Shanghai）。截稿后再放到这里，现在不提供试玩文件。</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>本页只收录已经截稿并可以公开的三款游戏。各游戏代码以 MIT 许可发布，许可文本放在对应游戏目录的 LICENSE 里。站点本身是静态文件，不依赖必须联网的 CDN。</p>
+      <p>桌面浏览器体验最佳。进入游戏后，左上角可以返回试玩厅。</p>
+    </footer>
+  </div>
+</body>
+</html>
