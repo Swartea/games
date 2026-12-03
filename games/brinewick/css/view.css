@@ -1,0 +1,210 @@
+:root {
+  --ink-deep: #0b1524;
+  --indigo-tide: #162844;
+  --oxblood: #8c271e;
+  --oxblood-bright: #c84332;
+  --kiln-amber: #e5932e;
+  --kiln-gold: #ffd470;
+  --salt-white: #f4efe4;
+  --salt-parchment: #e4dac7;
+  --copper-green: #2e7765;
+  --copper-glow: #7ce2c4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 35%, #192d48 0%, #09111d 100%);
+  color: var(--salt-white);
+  font-family: "Georgia", "Noto Serif SC", "Songti SC", serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-frame {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  max-width: 100vw;
+  max-height: 100vh;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 0 2px #3b2d22;
+  background: var(--ink-deep);
+}
+
+#brinewick-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(15, 27, 45, 0.84) 0%, rgba(7, 13, 22, 0.94) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+
+.card-overlay.hidden {
+  display: none;
+}
+
+.card-inner {
+  max-width: 820px;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(25, 37, 56, 0.96) 0%, rgba(16, 25, 39, 0.98) 100%);
+  border: 2px solid var(--kiln-amber);
+  box-shadow: inset 0 0 0 4px rgba(140, 39, 30, 0.45), 0 20px 50px rgba(0, 0, 0, 0.75);
+  padding: 28px 34px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.compact-card {
+  max-width: 720px;
+}
+
+.folk-seal {
+  display: inline-block;
+  background: var(--oxblood);
+  color: var(--salt-white);
+  border: 1px solid var(--kiln-gold);
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 42px;
+  letter-spacing: 0.08em;
+  color: var(--salt-white);
+  text-shadow: 0 2px 12px rgba(229, 147, 46, 0.35);
+  margin-bottom: 10px;
+}
+
+.title-cn {
+  font-size: 28px;
+  color: var(--kiln-gold);
+  margin-left: 10px;
+  font-weight: normal;
+}
+
+.card-subtitle {
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--kiln-gold);
+  margin-bottom: 12px;
+}
+
+.card-premise {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--salt-parchment);
+  margin-bottom: 18px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-bottom: 18px;
+  background: rgba(10, 18, 30, 0.65);
+  border: 1px solid rgba(228, 218, 199, 0.22);
+  padding: 14px 16px;
+  border-radius: 4px;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--salt-white);
+}
+
+.key-badge {
+  background: rgba(229, 147, 46, 0.18);
+  border: 1px solid var(--kiln-amber);
+  color: var(--kiln-gold);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.win-lose-summary {
+  background: rgba(140, 39, 30, 0.2);
+  border-left: 4px solid var(--oxblood-bright);
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--salt-parchment);
+  margin-bottom: 20px;
+}
+
+.guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--salt-parchment);
+}
+
+.guide-list li {
+  background: rgba(10, 18, 30, 0.55);
+  border-left: 3px solid var(--copper-glow);
+  padding: 8px 12px;
+}
+
+.button-row {
+  display: flex;
+  gap: 14px;
+}
+
+.ritual-btn {
+  background: linear-gradient(180deg, var(--oxblood-bright) 0%, var(--oxblood) 100%);
+  color: var(--salt-white);
+  border: 2px solid var(--kiln-gold);
+  padding: 12px 24px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.ritual-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: linear-gradient(180deg, #274264 0%, #172a43 100%);
+  border-color: var(--salt-parchment);
+}

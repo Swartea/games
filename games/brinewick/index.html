@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brinewick (潮芯洲) — Tidal Estuary Survival</title>
+  <link rel="stylesheet" href="css/view.css">
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/back.css">
+  <a class="play-site-back" href="../../index.html">← 返回试玩厅</a>
+
+  <main id="brinewick-stage" class="stage-frame">
+    <canvas id="brinewick-canvas" width="1280" height="720" aria-label="Brinewick tidal survival game canvas"></canvas>
+
+    <section id="title-overlay" class="card-overlay" aria-live="polite">
+      <div class="card-inner">
+        <div class="folk-seal">潮芯洲 · LAST WICK-TENDER OF THE SALT ESTUARY</div>
+        <h1 class="card-title">BRINEWICK <span class="title-cn">潮芯洲</span></h1>
+        <p class="card-premise">
+          You are the last wick-tender on a shrinking salt-islet in a tidal estuary, where the ritual wick-tower must stay lit or the night tide swallows the land.
+          By day the flats recede to rake salt-bloom, cut glasswort, dip wick-oil, and raise reed-stakes, drying racks, wind-screens, and the wick-tower before pale lantern-eels swim in on the dark flood to drink the flame.
+        </p>
+        <div class="controls-grid">
+          <div class="control-item"><span class="key-badge">WASD / Arrows</span><span>Walk the salt flats &amp; tide terraces</span></div>
+          <div class="control-item"><span class="key-badge">Mouse / Left Click</span><span>Aim rake strike, gather node, or interact</span></div>
+          <div class="control-item"><span class="key-badge">E</span><span>Gather resource, cure cakes, or confirm build</span></div>
+          <div class="control-item"><span class="key-badge">Space</span><span>Stoke the ritual wick (+Flame &amp; ember wave)</span></div>
+          <div class="control-item"><span class="key-badge">1 - 6 / Click Slot</span><span>Select or use inventory (Eat cake / Salt ward)</span></div>
+          <div class="control-item"><span class="key-badge">Z X C V / Build Bar</span><span>Build Tower, Rack, Wind-Screen, or Stake Line</span></div>
+          <div class="control-item"><span class="key-badge">Esc / P</span><span>Pause &amp; view survival field guide</span></div>
+        </div>
+        <div class="win-lose-summary">
+          <strong>WIN:</strong> Survive until the 5th Dawn with the ritual wick burning, the Wick-Tower built, and at least one other structure standing.<br>
+          <strong>LOSE:</strong> Health or Hunger hits 0, the wick dies at night while lantern-eels prowl, or peak high tide sweeps the islet without a Stake Line.
+        </div>
+        <button id="start-expedition-btn" class="ritual-btn" type="button">LIGHT THE FIRST WICK (ENTER / CLICK)</button>
+      </div>
+    </section>
+
+    <section id="pause-overlay" class="card-overlay hidden" aria-live="polite">
+      <div class="card-inner compact-card">
+        <div class="folk-seal">FIELD MANUAL · 潮芯守则</div>
+        <h2 class="card-subtitle">PAUSED — WICK-TENDER'S GUIDE</h2>
+        <ul class="guide-list">
+          <li><strong>Day Low Tide (昼涸):</strong> Venture onto the outer brine flats to rake <em>Salt-Bloom (盐华)</em>, dip <em>Wick-Oil (卤芯油)</em>, cut <em>Glasswort (海蓬子)</em>, and harvest <em>Reed-Stakes (芦桩)</em>.</li>
+          <li><strong>Drying Rack (晒盐蓬架 — Key X):</strong> Cures raw Glasswort + Salt-Bloom into <em>Glasswort Cakes (海蓬干饼)</em>. Press <strong>5</strong> or click Slot 5 to eat (+38 Hunger, +10 Health).</li>
+          <li><strong>Stake Line (拒潮桩线 — Key V):</strong> Holds back the night flood. Without a Stake Line, peak high tide sweeps over the islet and drowns you.</li>
+          <li><strong>Wind-Screen (挡风织障 — Key C):</strong> Woven reed barriers with folk wards that slow incoming <em>Lantern-Eels (苍灯鳗)</em> and shield the flame from estuary gusts.</li>
+          <li><strong>Ritual Wick-Tower (潮芯灯塔 — Key Z):</strong> Required for victory. Cuts oil burn by 35% and expands the warm health-recovery halo.</li>
+        </ul>
+        <div class="button-row">
+          <button id="resume-expedition-btn" class="ritual-btn" type="button">RESUME WATCH (ESC / P)</button>
+          <button id="restart-from-pause-btn" class="ritual-btn secondary-btn" type="button">RESTART ISLET (R)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcome-overlay" class="card-overlay hidden" aria-live="polite">
+      <div class="card-inner compact-card">
+        <div id="outcome-seal" class="folk-seal">FIFTH DAWN · 破晓守成</div>
+        <h2 id="outcome-title" class="card-subtitle">THE FIFTH DAWN BREAKS</h2>
+        <p id="outcome-detail" class="card-premise"></p>
+        <div id="outcome-stats" class="win-lose-summary"></div>
+        <button id="play-again-btn" class="ritual-btn" type="button">TEND THE WICK AGAIN (ENTER / R)</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/config.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/time.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/player.js"></script>
+  <script src="src/inventory.js"></script>
+  <script src="src/gather.js"></script>
+  <script src="src/build.js"></script>
+  <script src="src/threats.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/boot.js"></script>
+</body>
+</html>
