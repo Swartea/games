@@ -1,8 +1,6 @@
 # 试玩厅
 
-已经截稿、可以公开试玩的三款游戏合集：火鸡逃跑（No Thyme to Roast）、物理沙盒（Ochre Capstan）、格斗《Galehorn》。
-
-潮芯洲（Brinewick）仍在赛期，本站点未收录可玩文件。
+已经截稿、可以公开试玩的四款游戏合集：火鸡逃跑（No Thyme to Roast）、物理沙盒（Ochre Capstan）、格斗《Galehorn》、潮芯洲（Brinewick）。
 
 ## 如何打开
 
@@ -22,5 +20,6 @@ python3 -m http.server 4173
 | 火鸡逃跑 | `games/no-thyme-to-roast/index.html` |
 | 物理沙盒 | `games/ochre-capstan/index.html` |
 | Galehorn | `games/galehorn/index.html` |
+| 潮芯洲 | `games/brinewick/index.html` |
 
 各游戏目录内附有原来的 MIT LICENSE。封面截图在 `covers/` 下。
